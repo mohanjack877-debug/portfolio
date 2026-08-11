@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sulagna Biswas — Portfolio Demo</title>
+<style>
+  :root{
+    --bg:#f5f4ef; --surface:#ffffff; --ink:#11110f; --muted:#6e6d67;
+    --line:#deddd5; --accent:#c8ff3d; --dark:#151513; --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:auto;padding:0 28px}
+  header{position:sticky;top:0;z-index:20;background:rgba(245,244,239,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.08)}
+  nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:800;letter-spacing:-.04em;font-size:18px}
+  .navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  .hero{padding:110px 0 90px;display:grid;grid-template-columns:1.35fr .65fr;gap:70px;align-items:end}
+  .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:18px}
+  h1{font-size:clamp(48px,7vw,92px);line-height:.94;letter-spacing:-.075em;margin:0 0 28px;font-weight:750}
+  .hero p{font-size:20px;max-width:720px;color:#3e3d38;margin:0}
+  .hero-side{border-left:1px solid var(--line);padding-left:28px}
+  .hero-side strong{font-size:38px;letter-spacing:-.05em;display:block}
+  .hero-side span{color:var(--muted);font-size:13px}
+  .section{padding:72px 0;border-top:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:36px}
+  h2{font-size:44px;line-height:1;letter-spacing:-.06em;margin:0}
+  .section-head p{max-width:420px;color:var(--muted);margin:0}
+  .impact{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .stat{background:var(--surface);padding:30px}
+  .stat b{display:block;font-size:36px;letter-spacing:-.06em;margin-bottom:6px}
+  .stat span{font-size:13px;color:var(--muted)}
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s ease}
+  .card:hover{transform:translateY(-3px);border-color:#aaa}
+  .tag{display:inline-flex;background:#ecebe4;padding:6px 9px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;margin-bottom:18px}
+  .card h3{font-size:29px;line-height:1.05;letter-spacing:-.045em;margin:0 0 12px}
+  .card p{color:var(--muted);margin:0;max-width:520px}
+  .metric{margin-top:22px;font-weight:700}
+  .metric span{font-weight:400;color:var(--muted);font-size:13px}
+  .arrow{font-size:24px;align-self:flex-end}
+  .experience{display:grid;grid-template-columns:180px 1fr;gap:35px;padding:30px 0;border-top:1px solid var(--line)}
+  .experience:first-of-type{border-top:0}
+  .date{font-size:13px;color:var(--muted)}
+  .experience h3{font-size:27px;letter-spacing:-.04em;margin:0 0 5px}
+  .company{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .experience ul{margin:0;padding-left:20px;color:#3e3d38}
+  .experience li{margin:7px 0}
+  .process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .step{background:var(--dark);color:white;padding:24px;min-height:150px}
+  .step b{font-size:12px;color:var(--accent);display:block;margin-bottom:45px}
+  .step h3{font-size:20px;margin:0;letter-spacing:-.03em}
+  footer{padding:70px 0 90px;background:var(--dark);color:white;margin-top:40px}
+  footer h2{max-width:700px}
+  .note{margin-top:20px;color:#aaa;font-size:13px;max-width:700px}
+  .detail{display:none;padding:82px 0 100px}
+  .detail.active{display:block}
+  .detail-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;padding-bottom:55px;border-bottom:1px solid var(--line)}
+  .detail h1{font-size:clamp(46px,6vw,76px)}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .meta div{background:var(--surface);border:1px solid var(--line);padding:18px}
+  .meta small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+  .detail-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:45px}
+  .block{background:var(--surface);border:1px solid var(--line);padding:28px;min-height:220px}
+  .block.full{grid-column:1/-1;min-height:150px}
+  .block h3{margin:0 0 12px;font-size:20px}
+  .placeholder{border:1px dashed #aaa;background:#faf9f4;color:#777;padding:22px;font-size:13px}
+  .back{display:inline-block;margin-bottom:30px;color:var(--muted);font-size:13px}
+  .back:hover{color:var(--ink)}
+  .hidden{display:none!important}
+  @media(max-width:800px){
+    .navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:75px}
+    .hero-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+    .impact,.work-grid,.process,.detail-hero,.detail-body{grid-template-columns:1fr}
+    .experience{grid-template-columns:1fr;gap:8px}
+    .meta{grid-template-columns:1fr}
+    h2{font-size:36px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">SULAGNA BISWAS</a>
+      <div class="navlinks">
+        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Approach</a><a href="#about">About</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div id="homeView">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Full-Stack UX Content Designer · AI-Driven Content Strategist</div>
+        <h1>Designing scalable, human-centred experiences.</h1>
+        <p>Content design, UX writing and strategy across high-growth B2C products — connecting clarity, trust and collaboration to measurable product outcomes.</p>
+      </div>
+      <div class="hero-side">
+        <strong>10+ years</strong>
+        <span>Experience across product, content, research and growth.</span>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-head"><h2>Impact at scale.</h2><p>Selected numbers taken directly from the supplied résumé. Detailed evidence can be added later.</p></div>
+      <div class="impact">
+        <div class="stat"><b>60M+</b><span>Zepto monthly active users</span></div>
+        <div class="stat"><b>35M+</b><span>Jar users</span></div>
+        <div class="stat"><b>20%</b><span>Increase in cart value cited for Zepto Search redesign</span></div>
+        <div class="stat"><b>$150M</b><span>Fisdom all-cash acquisition by Groww</span></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="work">
+      <div class="section-head"><h2>Selected work.</h2><p>Demo case-study pages are intentionally structured as placeholders. Replace the marked sections with verified project material when received.</p></div>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <section class="wrap section" id="process">
+      <div class="section-head"><h2>How I work.</h2><p>A portfolio-level expression of the capabilities evidenced throughout the résumé.</p></div>
+      <div class="process">
+        <div class="step"><b>01</b><h3>Research</h3></div>
+        <div class="step"><b>02</b><h3>Strategy</h3></div>
+        <div class="step"><b>03</b><h3>Content Design</h3></div>
+        <div class="step"><b>04</b><h3>Test & Refine</h3></div>
+        <div class="step"><b>05</b><h3>Scale</h3></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="experience">
+      <div class="section-head"><h2>Experience.</h2><p>Career progression from writing and communications into product content design and leadership.</p></div>
+      <div id="experienceList"></div>
+    </section>
+
+    <section class="wrap section" id="about">
+      <div class="section-head"><h2>About.</h2><p>The source résumé positions Sulagna at the intersection of Product, Design and Research.</p></div>
+      <div class="block">
+        <p style="font-size:20px;max-width:800px;margin:0">A Full-Stack Content Designer with 10+ years of experience in high-growth B2C startups, building content frameworks, tone-of-voice systems and user journeys that drive adoption across multi-million-user platforms.</p>
+        <div class="placeholder" style="margin-top:28px">[PLACEHOLDER — Add personal bio, portrait, working philosophy, interests and any approved personal details here.]</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="detailView" class="detail">
+    <div class="wrap">
+      <a class="back" href="#work">← Back to selected work</a>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow" style="color:#aaa">Contact</div>
+    <h2>Let's make complex products easier to understand.</h2>
+    <div class="note">Demo portfolio. Replace placeholder sections, images and evidence with client-approved material before publishing.</div>
+  </div>
+</footer>
+
+<script>
+const projects = [
+ {id:"zepto-search", tag:"Zepto · Product / UX", title:"Redesigning Zepto Search", desc:"UX content for a search experience representing 75% of total business, spanning discovery, savings and basket-building journeys.", metrics:["20%","increase in cart value cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"75% of total business", tools:"[Add verified tools / artefacts]", proof:"[Add approved screenshots, research, flows and before/after evidence]"},
+ {id:"zepto-voice", tag:"Zepto · Content System", title:"Giving Zepto a Voice", desc:"Created Zepto’s first Tone of Voice guidelines and brought Design, Product, Events and Merchandising into one brand voice.", metrics:["0.7%","OPD lift cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"30+ person workshop", tools:"[Add verified tools / artefacts]", proof:"[Add ToV document, workshop photos, examples and homepage before/after]"},
+ {id:"zepto-growth", tag:"Zepto · Growth", title:"Content for Growth Features", desc:"Partnered with Product and Design across Streaks, Free Cash, Zepto Daily, Bachat, Buy Again V2 and Pre-built Baskets.", metrics:["25%","repeat-order increase cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"10+ growth features", tools:"[Add verified tools / artefacts]", proof:"[Add feature flows, research notes, copy iterations and approved impact evidence]"},
+ {id:"zepto-shopx", tag:"Zepto · Commerce", title:"ShopX Event Journeys", desc:"Crafted complete ShopX journeys for major festive and cultural events across Zepto’s commerce experience.", metrics:["15–20%","CTR lift cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"Multiple major events", tools:"[Add verified tools / artefacts]", proof:"[Add campaign journeys, entry points, deal callouts and final UI]"},
+ {id:"jar", tag:"Jar · Fintech", title:"Making Savings Easier to Start", desc:"Owned UX content for retention and growth across Auto Pay, Save in Gold, Manual Save, Pill-Based Buy Flow and Emergency Fund.", metrics:["15%","onboarding completion improvement cited"], role:"Senior UX Writer · Mar–Sep 2024", scale:"35M+ users", tools:"[Add verified tools / artefacts]", proof:"[Add multilingual flows, user research, testing and before/after screens]"},
+ {id:"fisdom", tag:"Fisdom · 0→1 Product", title:"Building Fisdom’s Product Content", desc:"Part of the core team building Fisdom’s product from 0–1 across stock broking, SIP, KYC, portfolio and other flagship experiences.", metrics:["25%","MAU increase cited"], role:"UX Content Manager · Oct 2020–Dec 2023", scale:"0→1 product", tools:"[Add verified tools / artefacts]", proof:"[Add product screens, content systems, research and launch material]"},
+ {id:"phonepe", tag:"PhonePe · Conversational UX", title:"Designing Better Support Conversations", desc:"Oversaw writers and localisation experts for BOT conversations, canned responses and FAQs for P2P payments.", metrics:["45%","call-volume reduction cited"], role:"Assistant Manager · Nov 2018–Sep 2019", scale:"250+ error messages", tools:"[Add verified tools / artefacts]", proof:"[Add bot flows, error-message examples, localisation framework and approved evidence]"},
+ {id:"zeta", tag:"Zeta · Global Content", title:"Global-First Content for Sodexo", desc:"Created blogs, newsletters, case studies and leadership communications using social listening and research to align with brand voice.", metrics:["Global","audience focus"], role:"Content Specialist · Jan–Jul 2020", scale:"Sodexo", tools:"[Add verified tools / artefacts]", proof:"[Add approved writing samples, brand guidelines and campaign examples]"}
+];
+
+const experiences = [
+ ["09/2024 — Present","Lead UX Writer","Zepto","60M+ MAU · First UX Writer hire","500+ sales landing pages; 10+ growth features; first Tone of Voice guidelines; ShopX journeys; Search redesign."],
+ ["03/2024 — 09/2024","Senior UX Writer","Jar","35M+ users","Retention & Growth; multilingual UX content in English, Hindi and Hinglish; UX Writing Guidelines; scalable content systems."],
+ ["10/2020 — 12/2023","UX Content Manager","Fisdom","0→1 product · eventual $150M all-cash acquisition by Groww","Content strategy across Fisdom and Finity; Stock Broking Stack, SIP, KYC, Portfolio and more."],
+ ["01/2020 — 07/2020","Content Specialist","Zeta","Sodexo · global-first content","Blogs, newsletters, case studies and leadership communications using social listening and research."],
+ ["11/2018 — 09/2019","Assistant Manager","PhonePe","Conversational UX","BOT conversations, canned responses, FAQs and 250+ error messages."],
+ ["04/2018 — 10/2018","Content & Project Manager","Healofy","Women-centric social app","Managed 8 English & Hindi writers; app feed content; research-led strategy."],
+ ["10/2015 — 03/2018","Assistant Manager","The Akshaya Patra Foundation","Research & Advocacy","Promoted from Senior Writer; led Research & Advocacy; executive-level content and strategic projects."]
+];
+
+function renderHome(){
+ const grid=document.getElementById("workGrid");
+ grid.innerHTML=projects.map(p=>`
+  <a class="card" href="#project/${p.id}">
+    <div><span class="tag">${p.tag}</span><h3>${p.title}</h3><p>${p.desc}</p></div>
+    <div><div class="metric">${p.metrics[0]} <span>${p.metrics[1]}</span></div><div class="arrow">↗</div></div>
+  </a>`).join("");
+ document.getElementById("experienceList").innerHTML=experiences.map(e=>`
+  <div class="experience">
+    <div class="date">${e[0]}</div>
+    <div><h3>${e[1]}</h3><div class="company">${e[2]} · ${e[3]}</div><ul>${e[4].split("; ").map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  </div>`).join("");
+}
+
+function renderProject(id){
+ const p=projects.find(x=>x.id===id);
+ if(!p){location.hash="#work";return;}
+ document.getElementById("homeView").classList.add("hidden");
+ document.getElementById("detailView").classList.add("active");
+ document.getElementById("detailContent").innerHTML=`
+   <section class="detail-hero">
+    <div>
+      <div class="eyebrow">${p.tag}</div>
+      <h1>${p.title}</h1>
+      <p style="font-size:20px;max-width:720px;color:#4b4a45">${p.desc}</p>
+    </div>
+    <div class="meta">
+      <div><small>Role / period</small>${p.role}</div>
+      <div><small>Scale</small>${p.scale}</div>
+      <div><small>Reported impact</small>${p.metrics.join(" ")}</div>
+      <div><small>Tools</small>${p.tools}</div>
+    </div>
+   </section>
+   <section class="detail-body">
+     <div class="block"><h3>01 · The challenge</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add the actual business problem, user problem, constraints, context and why this project mattered.</div></div>
+     <div class="block"><h3>02 · My contribution</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add the precise responsibilities, decisions owned and collaboration with Product, Design, Research, Tech or Marketing.</div></div>
+     <div class="block full"><h3>03 · Research & insight</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add interviews, usability tests, sentiment mapping, analytics, research findings or other evidence. Do not publish sensitive information without approval.</div></div>
+     <div class="block"><h3>04 · Process</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add wireframes, content explorations, journey maps, prototypes, iterations and decision rationale.</div></div>
+     <div class="block"><h3>05 · Final experience</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Attach approved final UI screens, copy samples, videos or interactive prototypes.</div></div>
+     <div class="block"><h3>06 · Outcome</h3><div class="placeholder">SOURCE-SUPPORTED METRIC<br><br><strong>${p.metrics[0]} ${p.metrics[1]}</strong><br><br>Add the exact methodology / measurement context once confirmed by the client.</div></div>
+     <div class="block"><h3>07 · Reflection</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add what was learned, what changed, what would be improved and what made the work successful.</div></div>
+     <div class="block full"><h3>08 · Evidence gallery</h3><div class="placeholder">[PLACEHOLDER GALLERY]<br><br>Drop approved screenshots, Figma frames, research artefacts, workshop photos, diagrams, campaign assets or documents here.</div></div>
+   </section>`;
+ window.scrollTo(0,0);
+}
+function router(){
+ const hash=location.hash;
+ if(hash.startsWith("#project/")) renderProject(hash.split("/")[1]);
+ else {
+   document.getElementById("homeView").classList.remove("hidden");
+   document.getElementById("detailView").classList.remove("active");
+ }
+}
+renderHome(); router(); window.addEventListener("hashchange",router);
+</script>
+</body>
+</html>
