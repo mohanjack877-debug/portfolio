@@ -1,245 +1,2932 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sulagna Biswas — Portfolio Demo</title>
-<style>
-  :root{
-    --bg:#f5f4ef; --surface:#ffffff; --ink:#11110f; --muted:#6e6d67;
-    --line:#deddd5; --accent:#c8ff3d; --dark:#151513; --max:1180px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--max);margin:auto;padding:0 28px}
-  header{position:sticky;top:0;z-index:20;background:rgba(245,244,239,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.08)}
-  nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-  .brand{font-weight:800;letter-spacing:-.04em;font-size:18px}
-  .navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted)}
-  .navlinks a:hover{color:var(--ink)}
-  .hero{padding:110px 0 90px;display:grid;grid-template-columns:1.35fr .65fr;gap:70px;align-items:end}
-  .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:18px}
-  h1{font-size:clamp(48px,7vw,92px);line-height:.94;letter-spacing:-.075em;margin:0 0 28px;font-weight:750}
-  .hero p{font-size:20px;max-width:720px;color:#3e3d38;margin:0}
-  .hero-side{border-left:1px solid var(--line);padding-left:28px}
-  .hero-side strong{font-size:38px;letter-spacing:-.05em;display:block}
-  .hero-side span{color:var(--muted);font-size:13px}
-  .section{padding:72px 0;border-top:1px solid var(--line)}
-  .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:36px}
-  h2{font-size:44px;line-height:1;letter-spacing:-.06em;margin:0}
-  .section-head p{max-width:420px;color:var(--muted);margin:0}
-  .impact{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .stat{background:var(--surface);padding:30px}
-  .stat b{display:block;font-size:36px;letter-spacing:-.06em;margin-bottom:6px}
-  .stat span{font-size:13px;color:var(--muted)}
-  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .card{background:var(--surface);border:1px solid var(--line);padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s ease}
-  .card:hover{transform:translateY(-3px);border-color:#aaa}
-  .tag{display:inline-flex;background:#ecebe4;padding:6px 9px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;margin-bottom:18px}
-  .card h3{font-size:29px;line-height:1.05;letter-spacing:-.045em;margin:0 0 12px}
-  .card p{color:var(--muted);margin:0;max-width:520px}
-  .metric{margin-top:22px;font-weight:700}
-  .metric span{font-weight:400;color:var(--muted);font-size:13px}
-  .arrow{font-size:24px;align-self:flex-end}
-  .experience{display:grid;grid-template-columns:180px 1fr;gap:35px;padding:30px 0;border-top:1px solid var(--line)}
-  .experience:first-of-type{border-top:0}
-  .date{font-size:13px;color:var(--muted)}
-  .experience h3{font-size:27px;letter-spacing:-.04em;margin:0 0 5px}
-  .company{color:var(--muted);font-size:14px;margin-bottom:18px}
-  .experience ul{margin:0;padding-left:20px;color:#3e3d38}
-  .experience li{margin:7px 0}
-  .process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-  .step{background:var(--dark);color:white;padding:24px;min-height:150px}
-  .step b{font-size:12px;color:var(--accent);display:block;margin-bottom:45px}
-  .step h3{font-size:20px;margin:0;letter-spacing:-.03em}
-  footer{padding:70px 0 90px;background:var(--dark);color:white;margin-top:40px}
-  footer h2{max-width:700px}
-  .note{margin-top:20px;color:#aaa;font-size:13px;max-width:700px}
-  .detail{display:none;padding:82px 0 100px}
-  .detail.active{display:block}
-  .detail-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;padding-bottom:55px;border-bottom:1px solid var(--line)}
-  .detail h1{font-size:clamp(46px,6vw,76px)}
-  .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .meta div{background:var(--surface);border:1px solid var(--line);padding:18px}
-  .meta small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
-  .detail-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:45px}
-  .block{background:var(--surface);border:1px solid var(--line);padding:28px;min-height:220px}
-  .block.full{grid-column:1/-1;min-height:150px}
-  .block h3{margin:0 0 12px;font-size:20px}
-  .placeholder{border:1px dashed #aaa;background:#faf9f4;color:#777;padding:22px;font-size:13px}
-  .back{display:inline-block;margin-bottom:30px;color:var(--muted);font-size:13px}
-  .back:hover{color:var(--ink)}
-  .hidden{display:none!important}
-  @media(max-width:800px){
-    .navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:75px}
-    .hero-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
-    .impact,.work-grid,.process,.detail-hero,.detail-body{grid-template-columns:1fr}
-    .experience{grid-template-columns:1fr;gap:8px}
-    .meta{grid-template-columns:1fr}
-    h2{font-size:36px}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sulagna Biswas — Product, UX & Content Designer</title>
+  <meta
+    name="description"
+    content="Portfolio of Sulagna Biswas, a senior Product, UX and Content Designer working across product experience, UX writing, research and measurable business impact."
+  />
+  <meta property="og:title" content="Sulagna Biswas — Product, UX & Content Designer" />
+  <meta
+    property="og:description"
+    content="Selected UX and content design work by Sulagna Biswas, including KYC 3.0 — Streamlining User Onboarding at Fisdom."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f4f1e9" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --bg: #f4f1e9;
+      --surface: #fbfaf6;
+      --ink: #161714;
+      --muted: #696a63;
+      --soft: #8d8f87;
+      --line: #d8d5cc;
+      --line-dark: #b7b4aa;
+      --accent: #d9f66f;
+      --accent-ink: #2a3210;
+      --dark: #171814;
+      --dark-soft: #24251f;
+      --white: #ffffff;
+      --danger-soft: #f1dfdc;
+      --success-soft: #e6edd8;
+      --nav-height: 72px;
+      --content: 1180px;
+      --narrow: 820px;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --shadow-soft: 0 18px 50px rgba(27, 28, 23, 0.08);
+      --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    /* =========================================================
+       RESET / BASE
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(calc(100% - 48px), var(--content));
+      margin-inline: auto;
+    }
+
+    .shell--narrow {
+      width: min(calc(100% - 48px), var(--narrow));
+      margin-inline: auto;
+    }
+
+    .page-view[hidden] {
+      display: none !important;
+    }
+
+    .section {
+      padding: 104px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section--compact {
+      padding: 72px 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .display {
+      margin: 0;
+      font-size: clamp(52px, 8vw, 110px);
+      line-height: 0.88;
+      letter-spacing: -0.075em;
+      font-weight: 690;
+    }
+
+    .h1 {
+      margin: 0;
+      font-size: clamp(48px, 7vw, 90px);
+      line-height: 0.93;
+      letter-spacing: -0.07em;
+      font-weight: 690;
+    }
+
+    .h2 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      font-weight: 650;
+    }
+
+    .h3 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 36px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      font-weight: 650;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      color: #383a35;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+    }
+
+    .body-lg {
+      margin: 0;
+      color: #3f413b;
+      font-size: clamp(18px, 1.7vw, 22px);
+      line-height: 1.65;
+      letter-spacing: -0.015em;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      line-height: 1.2;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rule {
+      width: 100%;
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid currentColor;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .text-link:hover {
+      opacity: 0.62;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .button--dark {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .button--dark:hover {
+      background: #30312b;
+    }
+
+    /* =========================================================
+       NAVIGATION
+       ========================================================= */
+    .site-nav {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      height: var(--nav-height);
+      border-bottom: 1px solid rgba(22, 23, 20, 0.1);
+      background: rgba(244, 241, 233, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      width: min(calc(100% - 48px), var(--content));
+      height: 100%;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 760;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .desktop-nav a,
+    .nav-link-button {
+      border: 0;
+      padding: 4px 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      transition: color 180ms ease;
+    }
+
+    .desktop-nav a:hover,
+    .nav-link-button:hover {
+      color: var(--ink);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--ink);
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-toggle span {
+      position: relative;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-toggle span::before {
+      transform: translateY(-5px);
+    }
+
+    .menu-toggle span::after {
+      transform: translateY(5px);
+    }
+
+    .menu-open .menu-toggle span {
+      background: transparent;
+    }
+
+    .menu-open .menu-toggle span::before {
+      transform: rotate(45deg);
+    }
+
+    .menu-open .menu-toggle span::after {
+      transform: rotate(-45deg);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      z-index: 95;
+      inset: var(--nav-height) 0 0;
+      display: none;
+      padding: 32px 24px;
+      background: var(--bg);
+    }
+
+    .menu-open .mobile-nav {
+      display: block;
+    }
+
+    .mobile-nav a,
+    .mobile-nav button {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      background: transparent;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 28px;
+      letter-spacing: -0.04em;
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      min-height: calc(88vh - var(--nav-height));
+      padding: 92px 0 72px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
+      gap: 68px;
+      align-items: end;
+    }
+
+    .hero-kicker {
+      margin-bottom: 24px;
+    }
+
+    .hero-role {
+      margin-top: 24px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 42px);
+      font-style: italic;
+      letter-spacing: -0.03em;
+      color: #3b3d36;
+    }
+
+    .hero-copy {
+      padding-left: 28px;
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .hero-copy p {
+      margin: 0 0 26px;
+      color: #444640;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-meta strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 28px;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-meta span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       SELECTED WORK
+       ========================================================= */
+    .section-intro {
+      display: grid;
+      grid-template-columns: 1fr minmax(280px, 0.58fr);
+      gap: 54px;
+      align-items: end;
+      margin-bottom: 54px;
+    }
+
+    .section-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .work-feature {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      min-height: 560px;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+      border-right: 0;
+      border-bottom: 1px solid var(--ink);
+      border-left: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .work-feature:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .work-copy {
+      padding: 48px 44px 48px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-number {
+      margin-bottom: 78px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .work-title {
+      max-width: 720px;
+      margin: 0 0 20px;
+      font-size: clamp(42px, 5.5vw, 76px);
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+      font-weight: 650;
+    }
+
+    .work-summary {
+      max-width: 590px;
+      margin: 0;
+      color: #484a43;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .work-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 54px;
+    }
+
+    .work-footer small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .work-arrow {
+      font-size: 30px;
+      line-height: 1;
+      transition: transform 180ms ease;
+    }
+
+    .work-feature:hover .work-arrow {
+      transform: translate(4px, -4px);
+    }
+
+    .work-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+      background:
+        linear-gradient(145deg, rgba(217, 246, 111, 0.95), rgba(217, 246, 111, 0.2)),
+        var(--surface);
+      border-left: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .work-visual::before {
+      content: "KYC 3.0";
+      position: absolute;
+      top: 28px;
+      left: 28px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .work-visual::after {
+      content: "Content × UX × Onboarding";
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      max-width: 160px;
+      text-align: right;
+      color: rgba(22, 23, 20, 0.62);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.15;
+    }
+
+    .abstract-flow {
+      width: min(74%, 330px);
+      aspect-ratio: 0.64;
+      position: relative;
+    }
+
+    .abstract-flow .screen {
+      position: absolute;
+      width: 54%;
+      aspect-ratio: 0.5;
+      border: 1px solid rgba(22, 23, 20, 0.75);
+      border-radius: 24px;
+      background: rgba(251, 250, 246, 0.82);
+      box-shadow: 0 20px 50px rgba(22, 23, 20, 0.13);
+    }
+
+    .abstract-flow .screen:nth-child(1) {
+      left: 0;
+      top: 6%;
+      transform: rotate(-5deg);
+    }
+
+    .abstract-flow .screen:nth-child(2) {
+      right: 0;
+      top: 20%;
+      transform: rotate(6deg);
+      background: rgba(23, 24, 20, 0.96);
+    }
+
+    .abstract-flow .screen:nth-child(3) {
+      left: 18%;
+      bottom: 0;
+      transform: rotate(1deg);
+    }
+
+    .screen-lines {
+      position: absolute;
+      inset: 14% 14%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .screen-lines i {
+      height: 5px;
+      background: currentColor;
+      opacity: 0.18;
+      border-radius: 999px;
+    }
+
+    .screen-lines i:nth-child(2) {
+      width: 68%;
+    }
+
+    .screen-lines i:nth-child(3) {
+      width: 82%;
+    }
+
+    .screen-lines i:last-child {
+      margin-top: auto;
+      height: 16px;
+      opacity: 0.48;
+    }
+
+    .future-work {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .future-work h3 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 24px;
+      letter-spacing: -0.035em;
+    }
+
+    .future-work p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       EXPERIENCE
+       ========================================================= */
+    .timeline {
+      border-top: 1px solid var(--ink);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: 34px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-date {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .timeline-role {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+    }
+
+    .timeline-role span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 450;
+    }
+
+    .timeline-desc {
+      margin: 0;
+      max-width: 620px;
+      color: #4b4d46;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* =========================================================
+       ABOUT / RESUME / CONTACT
+       ========================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 72px;
+      align-items: start;
+    }
+
+    .about-note {
+      max-width: 720px;
+    }
+
+    .about-note p + p {
+      margin-top: 18px;
+    }
+
+    .principles {
+      margin-top: 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 22px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .principle span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .principle strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .resume-panel {
+      background: var(--dark);
+      color: var(--bg);
+      padding: 78px 0;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr minmax(280px, 0.55fr);
+      gap: 64px;
+      align-items: end;
+    }
+
+    .resume-panel .section-label,
+    .resume-panel .muted {
+      color: #aaa99f;
+    }
+
+    .resume-panel .button {
+      border-color: var(--bg);
+      color: var(--bg);
+    }
+
+    .resume-panel .button:hover {
+      background: var(--bg);
+      color: var(--dark);
+    }
+
+    .resume-meta {
+      border-top: 1px solid #3a3b34;
+      padding-top: 20px;
+      color: #aaa99f;
+      font-size: 13px;
+    }
+
+    .contact {
+      padding: 116px 0 96px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 0.58fr);
+      gap: 72px;
+      align-items: end;
+    }
+
+    .contact-links {
+      border-top: 1px solid var(--ink);
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .contact-row span:first-child {
+      color: var(--muted);
+    }
+
+    .placeholder-text {
+      color: var(--soft);
+      font-style: italic;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    footer {
+      padding: 24px 0 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* =========================================================
+       CASE STUDY — GLOBAL
+       ========================================================= */
+    .case-progress {
+      position: fixed;
+      z-index: 101;
+      top: calc(var(--nav-height) - 1px);
+      left: 0;
+      width: 100%;
+      height: 2px;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .case-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--ink);
+      transition: width 80ms linear;
+    }
+
+    .case-hero {
+      padding: 54px 0 92px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 72px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+    }
+
+    .case-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+      gap: 70px;
+      align-items: end;
+    }
+
+    .case-company {
+      margin-bottom: 18px;
+    }
+
+    .case-title {
+      max-width: 820px;
+    }
+
+    .case-title .serif {
+      display: block;
+      margin-top: 10px;
+      color: #494b44;
+      font-size: 0.64em;
+      letter-spacing: -0.045em;
+    }
+
+    .case-summary {
+      padding-left: 26px;
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .case-summary p {
+      margin: 0 0 28px;
+      color: #444640;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .case-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .case-meta div {
+      min-height: 92px;
+      padding: 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .case-meta small {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .case-meta strong {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .case-banner {
+      min-height: 500px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--dark);
+      color: var(--bg);
+    }
+
+    .case-banner-grid {
+      width: min(calc(100% - 48px), var(--content));
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .case-banner-number {
+      font-size: clamp(110px, 18vw, 260px);
+      line-height: 0.75;
+      letter-spacing: -0.085em;
+      color: var(--accent);
+    }
+
+    .case-banner-copy {
+      max-width: 520px;
+    }
+
+    .case-banner-copy p {
+      margin: 0;
+      color: #c6c5bc;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .case-section {
+      position: relative;
+      padding: 116px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .case-section-heading {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      gap: 42px;
+      margin-bottom: 64px;
+    }
+
+    .case-index {
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .case-heading-copy {
+      max-width: 900px;
+    }
+
+    .case-heading-copy p {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: #4b4d46;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+      gap: 72px;
+      align-items: start;
+    }
+
+    .editorial-aside {
+      position: sticky;
+      top: calc(var(--nav-height) + 28px);
+    }
+
+    .editorial-aside p {
+      max-width: 320px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .story-list {
+      border-top: 1px solid var(--ink);
+    }
+
+    .story-item {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 20px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story-item > span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .story-item h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -0.03em;
+    }
+
+    .story-item p {
+      max-width: 620px;
+      margin: 0;
+      color: #4f514a;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .competitors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .competitor {
+      padding: 10px 14px;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .opportunity {
+      padding: 88px 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .opportunity blockquote {
+      max-width: 980px;
+      margin: 0;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      font-weight: 620;
+    }
+
+    .opportunity small {
+      display: block;
+      margin-bottom: 24px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .transformation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--line);
+    }
+
+    .transformation-item {
+      min-height: 220px;
+      padding: 28px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .transformation-item span {
+      display: block;
+      margin-bottom: 58px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .transformation-item h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .transformation-item p {
+      margin: 0;
+      color: #50524b;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* =========================================================
+       CASE STUDY — VISUAL / IMAGE SYSTEM
+       ========================================================= */
+    .visual-stack {
+      display: grid;
+      gap: 28px;
+    }
+
+    .visual-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .visual-row:nth-child(even) {
+      grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .visual-row:nth-child(even) .visual-copy {
+      order: -1;
+    }
+
+    figure.visual {
+      min-height: 560px;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #e9e7df;
+      border: 1px solid var(--line);
+    }
+
+    figure.visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 32px;
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+
+    figure.visual.is-loaded img {
+      opacity: 1;
+    }
+
+    figure.visual.is-missing img {
+      display: none;
+    }
+
+    .visual-fallback {
+      display: none;
+      max-width: 330px;
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    figure.visual.is-missing .visual-fallback {
+      display: block;
+    }
+
+    .visual-fallback strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 18px;
+      letter-spacing: -0.025em;
+    }
+
+    .visual-fallback code {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 7px 9px;
+      border: 1px solid var(--line-dark);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.35);
+      color: #50524b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .visual-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      padding: 6px 8px;
+      background: rgba(244, 241, 233, 0.88);
+      color: #54564f;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(8px);
+    }
+
+    .visual-copy {
+      padding: 36px;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .visual-copy .eyebrow {
+      margin-bottom: 40px;
+    }
+
+    .visual-copy h3 {
+      margin: 0 0 16px;
+      font-size: clamp(27px, 3.3vw, 42px);
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+    }
+
+    .visual-copy p {
+      margin: 0;
+      color: #50524b;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .edge-cases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .edge-cases figure.visual {
+      min-height: 520px;
+    }
+
+    .edge-note {
+      grid-column: 1 / -1;
+      max-width: 760px;
+      margin-top: 14px;
+      color: #4c4e47;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .gallery figure.visual {
+      min-height: 520px;
+    }
+
+    /* =========================================================
+       CASE STUDY — IMPACT
+       ========================================================= */
+    .impact {
+      background: var(--dark);
+      color: var(--bg);
+      border-top: 0;
+    }
+
+    .impact .section-label,
+    .impact .case-index {
+      color: #a6a79e;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid #44453d;
+      border-left: 1px solid #44453d;
+    }
+
+    .impact-stat {
+      min-height: 320px;
+      padding: 32px;
+      border-right: 1px solid #44453d;
+      border-bottom: 1px solid #44453d;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .impact-stat strong {
+      font-size: clamp(72px, 10vw, 142px);
+      line-height: 0.82;
+      letter-spacing: -0.085em;
+      font-weight: 620;
+      color: var(--accent);
+    }
+
+    .impact-stat span {
+      max-width: 270px;
+      color: #d1d0c8;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .impact-stat--wide strong {
+      font-size: clamp(64px, 8vw, 116px);
+    }
+
+    .reflection-placeholder {
+      padding: 34px;
+      border: 1px dashed var(--line-dark);
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .case-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .case-nav-item {
+      min-height: 210px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .case-nav-item + .case-nav-item {
+      border-left: 1px solid var(--ink);
+    }
+
+    .case-nav-item small {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .case-nav-item strong {
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1;
+      letter-spacing: -0.045em;
+      font-weight: 620;
+    }
+
+    .case-nav-item.is-disabled {
+      color: var(--soft);
+    }
+
+    /* =========================================================
+       REVEALS
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* =========================================================
+       RESPONSIVE — TABLET
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .case-hero-grid,
+      .resume-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 84px;
+      }
+
+      .hero-copy,
+      .case-summary {
+        max-width: 720px;
+        padding-left: 0;
+        padding-top: 24px;
+        border-left: 0;
+        border-top: 1px solid var(--line-dark);
+      }
+
+      .work-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .work-copy {
+        padding-right: 0;
+      }
+
+      .work-visual {
+        min-height: 500px;
+        border-left: 0;
+        border-top: 1px solid var(--ink);
+      }
+
+      .timeline-row {
+        grid-template-columns: 150px minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 24px;
+      }
+
+      .case-section-heading {
+        grid-template-columns: 90px minmax(0, 1fr);
+      }
+
+      .case-banner-grid {
+        grid-template-columns: 0.8fr 1.2fr;
+      }
+
+      .editorial-split {
+        gap: 42px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* =========================================================
+       RESPONSIVE — MOBILE
+       ========================================================= */
+    @media (max-width: 768px) {
+      :root {
+        --nav-height: 64px;
+      }
+
+      .shell,
+      .shell--narrow,
+      .nav-inner,
+      .case-banner-grid {
+        width: min(calc(100% - 32px), var(--content));
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .section-intro,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .hero {
+        padding: 64px 0 52px;
+      }
+
+      .hero-grid {
+        gap: 36px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .work-feature {
+        min-height: auto;
+      }
+
+      .work-copy {
+        padding: 30px 0 34px;
+      }
+
+      .work-number {
+        margin-bottom: 48px;
+      }
+
+      .work-footer {
+        margin-top: 36px;
+      }
+
+      .work-visual {
+        min-height: 410px;
+      }
+
+      .future-work {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 24px 0;
+      }
+
+      .timeline-desc {
+        margin-top: 6px;
+      }
+
+      .resume-panel {
+        padding: 64px 0;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .case-hero {
+        padding: 36px 0 62px;
+      }
+
+      .back-link {
+        margin-bottom: 48px;
+      }
+
+      .case-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .case-banner {
+        min-height: 540px;
+      }
+
+      .case-banner-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .case-banner-number {
+        font-size: 150px;
+      }
+
+      .case-section {
+        padding: 84px 0;
+      }
+
+      .case-section-heading {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 44px;
+      }
+
+      .editorial-split {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .editorial-aside {
+        position: static;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .transformation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .visual-row,
+      .visual-row:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .visual-row:nth-child(even) .visual-copy {
+        order: initial;
+      }
+
+      figure.visual {
+        min-height: 500px;
+      }
+
+      .visual-copy {
+        padding: 28px 4px 34px;
+        border-top: 0;
+      }
+
+      .edge-cases {
+        grid-template-columns: 1fr;
+      }
+
+      .edge-cases .edge-note {
+        grid-column: auto;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery figure.visual,
+      .edge-cases figure.visual {
+        min-height: 500px;
+      }
+
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-stat {
+        min-height: 260px;
+      }
+
+      .case-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .case-nav-item + .case-nav-item {
+        border-left: 0;
+        border-top: 1px solid var(--ink);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .display {
+        font-size: 53px;
+      }
+
+      .hero-role {
+        font-size: 27px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .work-title {
+        font-size: 46px;
+      }
+
+      .work-visual {
+        min-height: 370px;
+      }
+
+      .case-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .case-banner-number {
+        font-size: 124px;
+      }
+
+      .story-item {
+        grid-template-columns: 48px 1fr;
+      }
+
+      figure.visual,
+      .gallery figure.visual,
+      .edge-cases figure.visual {
+        min-height: 430px;
+      }
+
+      figure.visual img {
+        padding: 20px;
+      }
+
+      .impact-stat strong {
+        font-size: 84px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#home">SULAGNA BISWAS</a>
-      <div class="navlinks">
-        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Approach</a><a href="#about">About</a>
-      </div>
-    </nav>
-  </div>
-</header>
+  <!-- NAVIGATION -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <button class="brand" type="button" data-home-link aria-label="Go to Sulagna Biswas portfolio home">
+        Sulagna Biswas
+      </button>
 
-<main id="home">
-  <div id="homeView">
-    <section class="wrap hero">
-      <div>
-        <div class="eyebrow">Full-Stack UX Content Designer · AI-Driven Content Strategist</div>
-        <h1>Designing scalable, human-centred experiences.</h1>
-        <p>Content design, UX writing and strategy across high-growth B2C products — connecting clarity, trust and collaboration to measurable product outcomes.</p>
-      </div>
-      <div class="hero-side">
-        <strong>10+ years</strong>
-        <span>Experience across product, content, research and growth.</span>
-      </div>
-    </section>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button class="nav-link-button" type="button" data-section-link="work">Work</button>
+        <button class="nav-link-button" type="button" data-section-link="about">About</button>
+        <button class="nav-link-button" type="button" data-section-link="resume">Resume</button>
+        <button class="nav-link-button" type="button" data-section-link="contact">Contact</button>
+      </nav>
 
-    <section class="wrap section">
-      <div class="section-head"><h2>Impact at scale.</h2><p>Selected numbers taken directly from the supplied résumé. Detailed evidence can be added later.</p></div>
-      <div class="impact">
-        <div class="stat"><b>60M+</b><span>Zepto monthly active users</span></div>
-        <div class="stat"><b>35M+</b><span>Jar users</span></div>
-        <div class="stat"><b>20%</b><span>Increase in cart value cited for Zepto Search redesign</span></div>
-        <div class="stat"><b>$150M</b><span>Fisdom all-cash acquisition by Groww</span></div>
-      </div>
-    </section>
-
-    <section class="wrap section" id="work">
-      <div class="section-head"><h2>Selected work.</h2><p>Demo case-study pages are intentionally structured as placeholders. Replace the marked sections with verified project material when received.</p></div>
-      <div class="work-grid" id="workGrid"></div>
-    </section>
-
-    <section class="wrap section" id="process">
-      <div class="section-head"><h2>How I work.</h2><p>A portfolio-level expression of the capabilities evidenced throughout the résumé.</p></div>
-      <div class="process">
-        <div class="step"><b>01</b><h3>Research</h3></div>
-        <div class="step"><b>02</b><h3>Strategy</h3></div>
-        <div class="step"><b>03</b><h3>Content Design</h3></div>
-        <div class="step"><b>04</b><h3>Test & Refine</h3></div>
-        <div class="step"><b>05</b><h3>Scale</h3></div>
-      </div>
-    </section>
-
-    <section class="wrap section" id="experience">
-      <div class="section-head"><h2>Experience.</h2><p>Career progression from writing and communications into product content design and leadership.</p></div>
-      <div id="experienceList"></div>
-    </section>
-
-    <section class="wrap section" id="about">
-      <div class="section-head"><h2>About.</h2><p>The source résumé positions Sulagna at the intersection of Product, Design and Research.</p></div>
-      <div class="block">
-        <p style="font-size:20px;max-width:800px;margin:0">A Full-Stack Content Designer with 10+ years of experience in high-growth B2C startups, building content frameworks, tone-of-voice systems and user journeys that drive adoption across multi-million-user platforms.</p>
-        <div class="placeholder" style="margin-top:28px">[PLACEHOLDER — Add personal bio, portrait, working philosophy, interests and any approved personal details here.]</div>
-      </div>
-    </section>
-  </div>
-
-  <div id="detailView" class="detail">
-    <div class="wrap">
-      <a class="back" href="#work">← Back to selected work</a>
-      <div id="detailContent"></div>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-navigation"
+        aria-expanded="false"
+      >
+        <span aria-hidden="true"></span>
+      </button>
     </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+    <button type="button" data-section-link="work">Work</button>
+    <button type="button" data-section-link="about">About</button>
+    <button type="button" data-section-link="resume">Resume</button>
+    <button type="button" data-section-link="contact">Contact</button>
+  </nav>
+
+  <div class="case-progress" aria-hidden="true">
+    <span id="case-progress-bar"></span>
   </div>
-</main>
 
-<footer>
-  <div class="wrap">
-    <div class="eyebrow" style="color:#aaa">Contact</div>
-    <h2>Let's make complex products easier to understand.</h2>
-    <div class="note">Demo portfolio. Replace placeholder sections, images and evidence with client-approved material before publishing.</div>
-  </div>
-</footer>
+  <!-- =======================================================
+       HOME PAGE
+       ======================================================= -->
+  <main class="page-view" id="home-page">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div>
+          <div class="section-label hero-kicker">Product · UX · Content</div>
+          <h1 class="display">Sulagna<br />Biswas</h1>
+          <div class="hero-role">Product, UX &amp; Content Designer</div>
+        </div>
 
-<script>
-const projects = [
- {id:"zepto-search", tag:"Zepto · Product / UX", title:"Redesigning Zepto Search", desc:"UX content for a search experience representing 75% of total business, spanning discovery, savings and basket-building journeys.", metrics:["20%","increase in cart value cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"75% of total business", tools:"[Add verified tools / artefacts]", proof:"[Add approved screenshots, research, flows and before/after evidence]"},
- {id:"zepto-voice", tag:"Zepto · Content System", title:"Giving Zepto a Voice", desc:"Created Zepto’s first Tone of Voice guidelines and brought Design, Product, Events and Merchandising into one brand voice.", metrics:["0.7%","OPD lift cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"30+ person workshop", tools:"[Add verified tools / artefacts]", proof:"[Add ToV document, workshop photos, examples and homepage before/after]"},
- {id:"zepto-growth", tag:"Zepto · Growth", title:"Content for Growth Features", desc:"Partnered with Product and Design across Streaks, Free Cash, Zepto Daily, Bachat, Buy Again V2 and Pre-built Baskets.", metrics:["25%","repeat-order increase cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"10+ growth features", tools:"[Add verified tools / artefacts]", proof:"[Add feature flows, research notes, copy iterations and approved impact evidence]"},
- {id:"zepto-shopx", tag:"Zepto · Commerce", title:"ShopX Event Journeys", desc:"Crafted complete ShopX journeys for major festive and cultural events across Zepto’s commerce experience.", metrics:["15–20%","CTR lift cited"], role:"Lead UX Writer · Sep 2024–Present", scale:"Multiple major events", tools:"[Add verified tools / artefacts]", proof:"[Add campaign journeys, entry points, deal callouts and final UI]"},
- {id:"jar", tag:"Jar · Fintech", title:"Making Savings Easier to Start", desc:"Owned UX content for retention and growth across Auto Pay, Save in Gold, Manual Save, Pill-Based Buy Flow and Emergency Fund.", metrics:["15%","onboarding completion improvement cited"], role:"Senior UX Writer · Mar–Sep 2024", scale:"35M+ users", tools:"[Add verified tools / artefacts]", proof:"[Add multilingual flows, user research, testing and before/after screens]"},
- {id:"fisdom", tag:"Fisdom · 0→1 Product", title:"Building Fisdom’s Product Content", desc:"Part of the core team building Fisdom’s product from 0–1 across stock broking, SIP, KYC, portfolio and other flagship experiences.", metrics:["25%","MAU increase cited"], role:"UX Content Manager · Oct 2020–Dec 2023", scale:"0→1 product", tools:"[Add verified tools / artefacts]", proof:"[Add product screens, content systems, research and launch material]"},
- {id:"phonepe", tag:"PhonePe · Conversational UX", title:"Designing Better Support Conversations", desc:"Oversaw writers and localisation experts for BOT conversations, canned responses and FAQs for P2P payments.", metrics:["45%","call-volume reduction cited"], role:"Assistant Manager · Nov 2018–Sep 2019", scale:"250+ error messages", tools:"[Add verified tools / artefacts]", proof:"[Add bot flows, error-message examples, localisation framework and approved evidence]"},
- {id:"zeta", tag:"Zeta · Global Content", title:"Global-First Content for Sodexo", desc:"Created blogs, newsletters, case studies and leadership communications using social listening and research to align with brand voice.", metrics:["Global","audience focus"], role:"Content Specialist · Jan–Jul 2020", scale:"Sodexo", tools:"[Add verified tools / artefacts]", proof:"[Add approved writing samples, brand guidelines and campaign examples]"}
-];
+        <div class="hero-copy">
+          <p>
+            Designing the content layer of digital products — where product experience,
+            UX writing, research and business outcomes meet.
+          </p>
 
-const experiences = [
- ["09/2024 — Present","Lead UX Writer","Zepto","60M+ MAU · First UX Writer hire","500+ sales landing pages; 10+ growth features; first Tone of Voice guidelines; ShopX journeys; Search redesign."],
- ["03/2024 — 09/2024","Senior UX Writer","Jar","35M+ users","Retention & Growth; multilingual UX content in English, Hindi and Hinglish; UX Writing Guidelines; scalable content systems."],
- ["10/2020 — 12/2023","UX Content Manager","Fisdom","0→1 product · eventual $150M all-cash acquisition by Groww","Content strategy across Fisdom and Finity; Stock Broking Stack, SIP, KYC, Portfolio and more."],
- ["01/2020 — 07/2020","Content Specialist","Zeta","Sodexo · global-first content","Blogs, newsletters, case studies and leadership communications using social listening and research."],
- ["11/2018 — 09/2019","Assistant Manager","PhonePe","Conversational UX","BOT conversations, canned responses, FAQs and 250+ error messages."],
- ["04/2018 — 10/2018","Content & Project Manager","Healofy","Women-centric social app","Managed 8 English & Hindi writers; app feed content; research-led strategy."],
- ["10/2015 — 03/2018","Assistant Manager","The Akshaya Patra Foundation","Research & Advocacy","Promoted from Senior Writer; led Research & Advocacy; executive-level content and strategic projects."]
-];
+          <div class="hero-meta" aria-label="Portfolio highlights">
+            <div>
+              <strong>10+</strong>
+              <span>years across content and product experience</span>
+            </div>
+            <div>
+              <strong>60M+</strong>
+              <span>monthly active users at current product scale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-function renderHome(){
- const grid=document.getElementById("workGrid");
- grid.innerHTML=projects.map(p=>`
-  <a class="card" href="#project/${p.id}">
-    <div><span class="tag">${p.tag}</span><h3>${p.title}</h3><p>${p.desc}</p></div>
-    <div><div class="metric">${p.metrics[0]} <span>${p.metrics[1]}</span></div><div class="arrow">↗</div></div>
-  </a>`).join("");
- document.getElementById("experienceList").innerHTML=experiences.map(e=>`
-  <div class="experience">
-    <div class="date">${e[0]}</div>
-    <div><h3>${e[1]}</h3><div class="company">${e[2]} · ${e[3]}</div><ul>${e[4].split("; ").map(x=>`<li>${x}</li>`).join("")}</ul></div>
-  </div>`).join("");
-}
+    <!-- SELECTED WORK -->
+    <section class="section" id="work">
+      <div class="shell">
+        <div class="section-intro reveal">
+          <div>
+            <div class="section-label">Selected Work</div>
+            <h2 class="h2">Case studies are the work.</h2>
+          </div>
+          <p>
+            A focused selection of product and content design problems, presented through
+            the decisions, systems and outcomes behind the interface.
+          </p>
+        </div>
 
-function renderProject(id){
- const p=projects.find(x=>x.id===id);
- if(!p){location.hash="#work";return;}
- document.getElementById("homeView").classList.add("hidden");
- document.getElementById("detailView").classList.add("active");
- document.getElementById("detailContent").innerHTML=`
-   <section class="detail-hero">
-    <div>
-      <div class="eyebrow">${p.tag}</div>
-      <h1>${p.title}</h1>
-      <p style="font-size:20px;max-width:720px;color:#4b4a45">${p.desc}</p>
+        <button
+          class="work-feature reveal"
+          type="button"
+          data-case-link="kyc-3"
+          aria-label="Open KYC 3.0 case study"
+        >
+          <div class="work-copy">
+            <div>
+              <div class="work-number">01 / REAL CASE STUDY</div>
+              <span class="pill">Fisdom · Onboarding</span>
+              <h3 class="work-title">KYC 3.0 — Streamlining User Onboarding</h3>
+              <p class="work-summary">
+                Reframing a complex, regulation-heavy KYC journey through clearer
+                instructional content, progressive disclosure, stronger hierarchy and
+                solution-oriented error handling.
+              </p>
+            </div>
+
+            <div class="work-footer">
+              <small>UX content · Journey analysis · Competitive research</small>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+
+          <div class="work-visual" aria-hidden="true">
+            <div class="abstract-flow">
+              <div class="screen">
+                <div class="screen-lines"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="screen">
+                <div class="screen-lines" style="color:#f4f1e9;"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="screen">
+                <div class="screen-lines"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <div class="future-work reveal">
+          <div>
+            <h3>02 / Future case study</h3>
+            <p>Case study coming soon. Details will be added only when approved source material is provided.</p>
+          </div>
+          <span class="pill">Details to be added</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="shell">
+        <div class="section-intro reveal">
+          <div>
+            <div class="section-label">Experience</div>
+            <h2 class="h2">From content craft to product systems.</h2>
+          </div>
+          <p>
+            A concise career view. The full résumé remains separate so the portfolio can
+            stay focused on case-study thinking.
+          </p>
+        </div>
+
+        <div class="timeline reveal" aria-label="Professional experience">
+          <article class="timeline-row">
+            <div class="timeline-date">Sep 2024 — Present</div>
+            <div class="timeline-role">Lead UX Writer<span>Zepto</span></div>
+            <p class="timeline-desc">
+              Content design across core product, growth features, ShopX and events at
+              multi-million-user scale.
+            </p>
+          </article>
+
+          <article class="timeline-row">
+            <div class="timeline-date">Mar 2024 — Sep 2024</div>
+            <div class="timeline-role">Senior UX Writer<span>Jar</span></div>
+            <p class="timeline-desc">
+              UX content for retention and growth across a large-scale savings product,
+              including multilingual English, Hindi and Hinglish experiences.
+            </p>
+          </article>
+
+          <article class="timeline-row">
+            <div class="timeline-date">Oct 2020 — Dec 2023</div>
+            <div class="timeline-role">UX Content Manager<span>Fisdom</span></div>
+            <p class="timeline-desc">
+              Product content strategy across onboarding, stock broking, SIP, KYC,
+              portfolio and other flagship investment journeys.
+            </p>
+          </article>
+
+          <article class="timeline-row">
+            <div class="timeline-date">Jan 2020 — Jul 2020</div>
+            <div class="timeline-role">Content Specialist<span>Zeta</span></div>
+            <p class="timeline-desc">
+              Global-first content for Sodexo across blogs, newsletters, case studies
+              and leadership communications.
+            </p>
+          </article>
+
+          <article class="timeline-row">
+            <div class="timeline-date">Nov 2018 — Sep 2019</div>
+            <div class="timeline-role">Assistant Manager<span>PhonePe</span></div>
+            <p class="timeline-desc">
+              Conversational UX, BOT content, canned responses, FAQs, localisation and
+              error messaging.
+            </p>
+          </article>
+
+          <article class="timeline-row">
+            <div class="timeline-date">Apr 2018 — Oct 2018</div>
+            <div class="timeline-role">Content &amp; Project Manager<span>Healofy</span></div>
+            <p class="timeline-desc">
+              Managed English and Hindi content for a women-centric social product,
+              informed by user research and conversion goals.
+            </p>
+          </article>
+
+          <article class="timeline-row">
+            <div class="timeline-date">Oct 2015 — Mar 2018</div>
+            <div class="timeline-role">Assistant Manager<span>The Akshaya Patra Foundation</span></div>
+            <p class="timeline-desc">
+              Research &amp; Advocacy, executive-level content and strategic communication
+              projects.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="shell about-grid">
+        <div class="reveal">
+          <div class="section-label">About</div>
+          <h2 class="h2">Content as a product design discipline.</h2>
+        </div>
+
+        <div class="about-note reveal">
+          <p class="body-lg">
+            Sulagna works at the intersection of product thinking, UX, content, research
+            and collaboration — shaping journeys that help people understand what is
+            happening, decide what to do next and move through complex products with
+            greater confidence.
+          </p>
+
+          <div class="principles" aria-label="Working focus">
+            <div class="principle">
+              <span>01</span>
+              <strong>Clarify the user problem before refining the words.</strong>
+            </div>
+            <div class="principle">
+              <span>02</span>
+              <strong>Design content with Product, Design and Research — not after them.</strong>
+            </div>
+            <div class="principle">
+              <span>03</span>
+              <strong>Build systems that can remain coherent at scale.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section class="resume-panel" id="resume">
+      <div class="shell resume-grid">
+        <div class="reveal">
+          <div class="section-label">Resume</div>
+          <h2 class="h2">The career history, kept separate from the case studies.</h2>
+        </div>
+
+        <div class="reveal">
+          <p class="muted" style="margin:0 0 24px;">
+            The download link is already structured for a local PDF. Upload the résumé as
+            <strong>assets/resume/sulagna-resume.pdf</strong>.
+          </p>
+
+          <a
+            class="button"
+            href="assets/resume/sulagna-resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Resume ↗
+          </a>
+
+          <div class="resume-meta" style="margin-top:28px;">
+            PDF path ready for GitHub Pages · Relative URL only
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="shell contact-grid">
+        <div class="reveal">
+          <div class="section-label">Contact</div>
+          <h2 class="h2">Have a product problem worth solving?</h2>
+        </div>
+
+        <div class="contact-links reveal" aria-label="Contact details">
+          <div class="contact-row">
+            <span>Email</span>
+            <span class="placeholder-text">[CONTACT EMAIL TO BE ADDED]</span>
+          </div>
+          <div class="contact-row">
+            <span>LinkedIn</span>
+            <span class="placeholder-text">[LINKEDIN URL TO BE ADDED]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================
+       KYC CASE STUDY
+       ======================================================= -->
+  <main class="page-view" id="case-page" hidden>
+    <!-- KYC CASE STUDY — OVERVIEW -->
+    <article id="kyc-case-study">
+      <header class="case-hero">
+        <div class="shell">
+          <button class="back-link" type="button" data-section-link="work">
+            ← Back to Work
+          </button>
+
+          <div class="case-hero-grid">
+            <div>
+              <div class="section-label case-company">Fisdom · KYC 3.0</div>
+              <h1 class="h1 case-title">
+                Streamlining
+                <span class="serif">user onboarding.</span>
+              </h1>
+            </div>
+
+            <div class="case-summary">
+              <p>
+                A complex, regulation-heavy KYC journey was creating cognitive overload
+                and high user drop-offs. The content and UX approach focused on making
+                each required step easier to understand, anticipate and complete.
+              </p>
+
+              <div class="case-meta" aria-label="Case study overview">
+                <div>
+                  <small>Company</small>
+                  <strong>Fisdom</strong>
+                </div>
+                <div>
+                  <small>Project</small>
+                  <strong>KYC 3.0</strong>
+                </div>
+                <div>
+                  <small>Focus</small>
+                  <strong>UX content · Onboarding</strong>
+                </div>
+                <div>
+                  <small>Timeline</small>
+                  <strong>[TO BE CONFIRMED]</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="case-banner" aria-label="Case study introduction">
+        <div class="case-banner-grid">
+          <div class="case-banner-number">KYC</div>
+          <div class="case-banner-copy">
+            <div class="section-label" style="color:#a8a99f;">01 · Overview</div>
+            <p>
+              KYC is a critical first step for Fisdom users. The journey includes personal
+              details, nominee addition, bank verification, IPV/selfie verification and
+              eSign — all necessary steps, but difficult to absorb when experienced as one
+              long regulatory process.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — THE CHALLENGE -->
+      <section class="case-section" id="challenge">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">02</div>
+            <div class="case-heading-copy">
+              <div class="section-label">The Challenge</div>
+              <h2 class="h2">Necessary complexity was becoming user complexity.</h2>
+              <p>
+                Regulatory requirements made the KYC journey extensive. The length and
+                density of the flow contributed to cognitive overload and high user
+                drop-offs.
+              </p>
+            </div>
+          </div>
+
+          <div class="editorial-split reveal">
+            <aside class="editorial-aside">
+              <p>
+                The goal was not to remove required steps. It was to make the journey
+                easier to understand as users moved through them.
+              </p>
+            </aside>
+
+            <div class="story-list">
+              <div class="story-item">
+                <span>01</span>
+                <div>
+                  <h3>Multiple verification requirements</h3>
+                  <p>
+                    Users needed to move through personal information, nominee addition,
+                    bank verification, IPV/selfie verification and eSign.
+                  </p>
+                </div>
+              </div>
+              <div class="story-item">
+                <span>02</span>
+                <div>
+                  <h3>Length created cognitive load</h3>
+                  <p>
+                    The required journey was substantial, making expectation setting and
+                    information hierarchy especially important.
+                  </p>
+                </div>
+              </div>
+              <div class="story-item">
+                <span>03</span>
+                <div>
+                  <h3>Drop-off was the product problem</h3>
+                  <p>
+                    The experience needed to guide users through compliance without
+                    allowing the language and structure to become another source of
+                    friction.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — UNDERSTANDING THE JOURNEY -->
+      <section class="case-section" id="journey">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">03</div>
+            <div class="case-heading-copy">
+              <div class="section-label">Understanding the Journey</div>
+              <h2 class="h2">Experience it first. Then analyse it end to end.</h2>
+              <p>
+                Both KYC-compliant and non-compliant journeys were experienced firsthand,
+                followed by a comprehensive review document analysing the full user
+                journey.
+              </p>
+            </div>
+          </div>
+
+          <div class="visual-row reveal">
+            <figure class="visual" data-fallback>
+              <img
+                src="assets/images/kyc/kyc-01.webp"
+                alt="Fisdom KYC account setup screen"
+                loading="lazy"
+              />
+              <div class="visual-fallback">
+                <strong>Account setup screen</strong>
+                <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                <code>assets/images/kyc/kyc-01.webp</code>
+              </div>
+              <figcaption class="visual-caption">Journey screen · Account setup</figcaption>
+            </figure>
+
+            <div class="visual-copy">
+              <div>
+                <div class="eyebrow">Journey analysis</div>
+                <h3>Map the whole experience, not isolated copy.</h3>
+              </div>
+              <p>
+                The review treated KYC as a connected journey so content decisions could
+                be evaluated in context — including what users had already completed and
+                what they still needed to do.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — COMPETITIVE ANALYSIS -->
+      <section class="case-section" id="competitive-analysis">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">04</div>
+            <div class="case-heading-copy">
+              <div class="section-label">Competitive Analysis</div>
+              <h2 class="h2">Study how the category explains complexity.</h2>
+              <p>
+                KYC journeys across six financial products were explored for useful
+                practices in copy and design. Findings were then discussed with the
+                Product Head and Design Team to refine the approach.
+              </p>
+
+              <div class="competitors" aria-label="Products reviewed">
+                <span class="competitor">Dhan</span>
+                <span class="competitor">Angel One</span>
+                <span class="competitor">Upstox</span>
+                <span class="competitor">Zerodha</span>
+                <span class="competitor">Groww</span>
+                <span class="competitor">Jupiter</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-row reveal">
+            <figure class="visual" data-fallback>
+              <img
+                src="assets/images/kyc/kyc-02.webp"
+                alt="Fisdom KYC profile information and bank details screen"
+                loading="lazy"
+              />
+              <div class="visual-fallback">
+                <strong>Profile information &amp; bank details</strong>
+                <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                <code>assets/images/kyc/kyc-02.webp</code>
+              </div>
+              <figcaption class="visual-caption">Journey screen · Early setup</figcaption>
+            </figure>
+
+            <div class="visual-copy">
+              <div>
+                <div class="eyebrow">Feedback integration</div>
+                <h3>Research became a shared product conversation.</h3>
+              </div>
+              <p>
+                Competitive observations were not treated as a copy exercise in
+                isolation. The approach was refined collaboratively with Product and
+                Design.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — THE OPPORTUNITY -->
+      <section class="opportunity" id="opportunity">
+        <div class="shell reveal">
+          <small>05 · The Opportunity</small>
+          <blockquote>
+            How might a regulation-heavy journey feel clearer, more guided and easier to
+            complete — without hiding what users need to do?
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 06 — IMPROVING THE EXPERIENCE -->
+      <section class="case-section" id="improvements">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">06</div>
+            <div class="case-heading-copy">
+              <div class="section-label">Improving the Experience</div>
+              <h2 class="h2">Eight connected improvements, one clearer journey.</h2>
+              <p>
+                The redesign addressed content, tone, expectations, hierarchy,
+                verification clarity, errors, help and information pacing as one system.
+              </p>
+            </div>
+          </div>
+
+          <div class="transformation-grid reveal">
+            <article class="transformation-item">
+              <span>01</span>
+              <h3>Content overhaul</h3>
+              <p>Redesigned in-app copy to be instructional, guiding and user-friendly.</p>
+            </article>
+            <article class="transformation-item">
+              <span>02</span>
+              <h3>Tone adjustment</h3>
+              <p>Shifted from a heavy, old-school tone to a more upbeat, conversational style.</p>
+            </article>
+            <article class="transformation-item">
+              <span>03</span>
+              <h3>Expectation setting</h3>
+              <p>Clarified what users should expect in the steps ahead.</p>
+            </article>
+            <article class="transformation-item">
+              <span>04</span>
+              <h3>Messaging hierarchy</h3>
+              <p>Reworked hierarchy on critical screens to make key information easier to scan.</p>
+            </article>
+            <article class="transformation-item">
+              <span>05</span>
+              <h3>Verification clarity</h3>
+              <p>Made flows such as DigiLocker and Aadhaar KYC more transparent.</p>
+            </article>
+            <article class="transformation-item">
+              <span>06</span>
+              <h3>Error handling</h3>
+              <p>Reframed error messages to be solution-oriented.</p>
+            </article>
+            <article class="transformation-item">
+              <span>07</span>
+              <h3>Help integration</h3>
+              <p>Added access to help throughout the KYC journey.</p>
+            </article>
+            <article class="transformation-item">
+              <span>08</span>
+              <h3>Progressive disclosure</h3>
+              <p>Delivered information step by step instead of overwhelming users upfront.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 — CONTENT & UX TRANSFORMATION -->
+      <section class="case-section" id="transformation">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">07</div>
+            <div class="case-heading-copy">
+              <div class="section-label">Content &amp; UX Transformation</div>
+              <h2 class="h2">Make progress visible. Make the next action obvious.</h2>
+              <p>
+                The final journey used clearer sequencing and expectation setting to move
+                users through bank verification, document submission, identity
+                verification and eSign.
+              </p>
+            </div>
+          </div>
+
+          <div class="visual-stack">
+            <div class="visual-row reveal">
+              <figure class="visual" data-fallback>
+                <img
+                  src="assets/images/kyc/kyc-03.webp"
+                  alt="Fisdom KYC bank verification screen"
+                  loading="lazy"
+                />
+                <div class="visual-fallback">
+                  <strong>Bank verification</strong>
+                  <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                  <code>assets/images/kyc/kyc-03.webp</code>
+                </div>
+                <figcaption class="visual-caption">Journey screen · Bank details</figcaption>
+              </figure>
+              <div class="visual-copy">
+                <div>
+                  <div class="eyebrow">Expectation setting</div>
+                  <h3>One step at a time.</h3>
+                </div>
+                <p>
+                  The interface clarifies the immediate task while keeping the wider
+                  account-setup journey understandable.
+                </p>
+              </div>
+            </div>
+
+            <div class="visual-row reveal">
+              <figure class="visual" data-fallback>
+                <img
+                  src="assets/images/kyc/kyc-04.webp"
+                  alt="Fisdom KYC document submission screen"
+                  loading="lazy"
+                />
+                <div class="visual-fallback">
+                  <strong>Document submission</strong>
+                  <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                  <code>assets/images/kyc/kyc-04.webp</code>
+                </div>
+                <figcaption class="visual-caption">Journey screen · Documents</figcaption>
+              </figure>
+              <div class="visual-copy">
+                <div>
+                  <div class="eyebrow">Progressive disclosure</div>
+                  <h3>Reveal what matters at the moment it matters.</h3>
+                </div>
+                <p>
+                  Information is staged so users can focus on the current requirement
+                  instead of processing the full KYC journey at once.
+                </p>
+              </div>
+            </div>
+
+            <div class="visual-row reveal">
+              <figure class="visual" data-fallback>
+                <img
+                  src="assets/images/kyc/kyc-05.webp"
+                  alt="Fisdom KYC Aadhaar OTP and manual document upload options"
+                  loading="lazy"
+                />
+                <div class="visual-fallback">
+                  <strong>Aadhaar OTP / manual upload</strong>
+                  <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                  <code>assets/images/kyc/kyc-05.webp</code>
+                </div>
+                <figcaption class="visual-caption">Journey screen · Verification options</figcaption>
+              </figure>
+              <div class="visual-copy">
+                <div>
+                  <div class="eyebrow">Verification clarity</div>
+                  <h3>Explain the available path before asking users to choose it.</h3>
+                </div>
+                <p>
+                  Verification routes are made more transparent, helping users understand
+                  what each option involves.
+                </p>
+              </div>
+            </div>
+
+            <div class="visual-row reveal">
+              <figure class="visual" data-fallback>
+                <img
+                  src="assets/images/kyc/kyc-06.webp"
+                  alt="Fisdom KYC selfie verification screen"
+                  loading="lazy"
+                />
+                <div class="visual-fallback">
+                  <strong>Selfie verification</strong>
+                  <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                  <code>assets/images/kyc/kyc-06.webp</code>
+                </div>
+                <figcaption class="visual-caption">Journey screen · Selfie verification</figcaption>
+              </figure>
+              <div class="visual-copy">
+                <div>
+                  <div class="eyebrow">Instructional content</div>
+                  <h3>Turn requirements into usable guidance.</h3>
+                </div>
+                <p>
+                  Instructional content gives users a clearer understanding of what they
+                  need to do during identity verification.
+                </p>
+              </div>
+            </div>
+
+            <div class="visual-row reveal">
+              <figure class="visual" data-fallback>
+                <img
+                  src="assets/images/kyc/kyc-07.webp"
+                  alt="Fisdom KYC video verification screen"
+                  loading="lazy"
+                />
+                <div class="visual-fallback">
+                  <strong>Video verification</strong>
+                  <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                  <code>assets/images/kyc/kyc-07.webp</code>
+                </div>
+                <figcaption class="visual-caption">Journey screen · Video verification</figcaption>
+              </figure>
+              <div class="visual-copy">
+                <div>
+                  <div class="eyebrow">Guidance</div>
+                  <h3>Reduce ambiguity in high-attention moments.</h3>
+                </div>
+                <p>
+                  Verification instructions are treated as part of the experience, not as
+                  supporting copy placed around it.
+                </p>
+              </div>
+            </div>
+
+            <div class="visual-row reveal">
+              <figure class="visual" data-fallback>
+                <img
+                  src="assets/images/kyc/kyc-08.webp"
+                  alt="Fisdom KYC eSign step"
+                  loading="lazy"
+                />
+                <div class="visual-fallback">
+                  <strong>eSign</strong>
+                  <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                  <code>assets/images/kyc/kyc-08.webp</code>
+                </div>
+                <figcaption class="visual-caption">Journey screen · eSign</figcaption>
+              </figure>
+              <div class="visual-copy">
+                <div>
+                  <div class="eyebrow">Final steps</div>
+                  <h3>Keep momentum through the last required action.</h3>
+                </div>
+                <p>
+                  Expectation setting remains important near the end of the flow so users
+                  know the journey is progressing toward completion.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 — DESIGNING FOR EDGE CASES -->
+      <section class="case-section" id="edge-cases">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">08</div>
+            <div class="case-heading-copy">
+              <div class="section-label">Designing for Edge Cases</div>
+              <h2 class="h2">A failure state still needs a path forward.</h2>
+              <p>
+                Error content was redesigned to be solution-oriented, while alternate
+                document routes and help access gave users clearer ways to recover.
+              </p>
+            </div>
+          </div>
+
+          <div class="edge-cases">
+            <figure class="visual reveal" data-fallback>
+              <img
+                src="assets/images/kyc/kyc-09.webp"
+                alt="Fisdom bank verification error state"
+                loading="lazy"
+              />
+              <div class="visual-fallback">
+                <strong>Bank verification error</strong>
+                <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                <code>assets/images/kyc/kyc-09.webp</code>
+              </div>
+              <figcaption class="visual-caption">Edge case · Verification failed</figcaption>
+            </figure>
+
+            <figure class="visual reveal" data-fallback>
+              <img
+                src="assets/images/kyc/kyc-10.webp"
+                alt="Fisdom alternative document options for bank verification"
+                loading="lazy"
+              />
+              <div class="visual-fallback">
+                <strong>Alternative document options</strong>
+                <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                <code>assets/images/kyc/kyc-10.webp</code>
+              </div>
+              <figcaption class="visual-caption">Recovery path · Alternate documents</figcaption>
+            </figure>
+
+            <p class="edge-note reveal">
+              Instead of stopping at “something went wrong,” the experience is designed
+              to explain what users can do next.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 — THE FINAL EXPERIENCE -->
+      <section class="case-section" id="final-experience">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">09</div>
+            <div class="case-heading-copy">
+              <div class="section-label">The Final Experience</div>
+              <h2 class="h2">A long journey, broken into understandable moments.</h2>
+              <p>
+                The KYC flow moves from account setup through verification and eSign to a
+                clear successful completion state.
+              </p>
+            </div>
+          </div>
+
+          <div class="gallery">
+            <figure class="visual reveal" data-fallback>
+              <img
+                src="assets/images/kyc/kyc-03.webp"
+                alt="Fisdom bank verification step"
+                loading="lazy"
+              />
+              <div class="visual-fallback">
+                <strong>Bank details</strong>
+                <code>assets/images/kyc/kyc-03.webp</code>
+              </div>
+              <figcaption class="visual-caption">Bank verification</figcaption>
+            </figure>
+
+            <figure class="visual reveal" data-fallback>
+              <img
+                src="assets/images/kyc/kyc-06.webp"
+                alt="Fisdom selfie verification step"
+                loading="lazy"
+              />
+              <div class="visual-fallback">
+                <strong>Selfie verification</strong>
+                <code>assets/images/kyc/kyc-06.webp</code>
+              </div>
+              <figcaption class="visual-caption">Identity verification</figcaption>
+            </figure>
+
+            <figure class="visual reveal" data-fallback>
+              <img
+                src="assets/images/kyc/kyc-11.webp"
+                alt="Fisdom successful account verification screen"
+                loading="lazy"
+              />
+              <div class="visual-fallback">
+                <strong>Successful account verification</strong>
+                <span>[CLIENT APPROVED IMAGE TO BE ADDED]</span>
+                <code>assets/images/kyc/kyc-11.webp</code>
+              </div>
+              <figcaption class="visual-caption">Completion state</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 — IMPACT -->
+      <section class="case-section impact" id="impact">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">10</div>
+            <div class="case-heading-copy">
+              <div class="section-label" style="color:#a6a79e;">Impact</div>
+              <h2 class="h2">Clarity translated into measurable progress.</h2>
+            </div>
+          </div>
+
+          <div class="impact-grid reveal">
+            <div class="impact-stat">
+              <strong>47%</strong>
+              <span>Decrease in KYC drop-offs</span>
+            </div>
+            <div class="impact-stat">
+              <strong>23%</strong>
+              <span>Increase in KYC completion rates</span>
+            </div>
+            <div class="impact-stat">
+              <strong>10%</strong>
+              <span>Increase in user satisfaction</span>
+            </div>
+            <div class="impact-stat impact-stat--wide">
+              <strong>87/100</strong>
+              <span>Users found the in-app copy easier to understand and follow.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 — REFLECTION -->
+      <section class="case-section" id="reflection">
+        <div class="shell">
+          <div class="case-section-heading reveal">
+            <div class="case-index">11</div>
+            <div class="case-heading-copy">
+              <div class="section-label">Reflection</div>
+              <h2 class="h2">The outcome is documented. The reflection remains personal.</h2>
+            </div>
+          </div>
+
+          <div class="shell--narrow reveal" style="width:100%; margin:0;">
+            <div class="reflection-placeholder">
+              [CLIENT REFLECTION TO BE ADDED — learning, trade-offs, what changed, and
+              what Sulagna would improve next.]
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 — NEXT CASE STUDY -->
+      <section class="case-section section--compact" id="next-case">
+        <div class="shell">
+          <div class="case-section-heading reveal" style="margin-bottom:36px;">
+            <div class="case-index">12</div>
+            <div class="case-heading-copy">
+              <div class="section-label">Next Case Study</div>
+              <h2 class="h2">More work will be added when the source material is ready.</h2>
+            </div>
+          </div>
+
+          <nav class="case-nav reveal" aria-label="Case study navigation">
+            <button
+              class="case-nav-item"
+              type="button"
+              data-section-link="work"
+              style="border-left:0; border-right:0; border-top:0; background:transparent; text-align:left; cursor:pointer;"
+            >
+              <small>Previous Case Study</small>
+              <strong>← Back to selected work</strong>
+            </button>
+
+            <div class="case-nav-item is-disabled" aria-disabled="true">
+              <small>Next Case Study</small>
+              <strong>Case study coming soon →</strong>
+            </div>
+          </nav>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="shell footer-inner">
+      <span>© <span id="year"></span> Sulagna Biswas</span>
+      <span>Product · UX · Content</span>
     </div>
-    <div class="meta">
-      <div><small>Role / period</small>${p.role}</div>
-      <div><small>Scale</small>${p.scale}</div>
-      <div><small>Reported impact</small>${p.metrics.join(" ")}</div>
-      <div><small>Tools</small>${p.tools}</div>
-    </div>
-   </section>
-   <section class="detail-body">
-     <div class="block"><h3>01 · The challenge</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add the actual business problem, user problem, constraints, context and why this project mattered.</div></div>
-     <div class="block"><h3>02 · My contribution</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add the precise responsibilities, decisions owned and collaboration with Product, Design, Research, Tech or Marketing.</div></div>
-     <div class="block full"><h3>03 · Research & insight</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add interviews, usability tests, sentiment mapping, analytics, research findings or other evidence. Do not publish sensitive information without approval.</div></div>
-     <div class="block"><h3>04 · Process</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add wireframes, content explorations, journey maps, prototypes, iterations and decision rationale.</div></div>
-     <div class="block"><h3>05 · Final experience</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Attach approved final UI screens, copy samples, videos or interactive prototypes.</div></div>
-     <div class="block"><h3>06 · Outcome</h3><div class="placeholder">SOURCE-SUPPORTED METRIC<br><br><strong>${p.metrics[0]} ${p.metrics[1]}</strong><br><br>Add the exact methodology / measurement context once confirmed by the client.</div></div>
-     <div class="block"><h3>07 · Reflection</h3><div class="placeholder">[CLIENT INPUT NEEDED]<br><br>Add what was learned, what changed, what would be improved and what made the work successful.</div></div>
-     <div class="block full"><h3>08 · Evidence gallery</h3><div class="placeholder">[PLACEHOLDER GALLERY]<br><br>Drop approved screenshots, Figma frames, research artefacts, workshop photos, diagrams, campaign assets or documents here.</div></div>
-   </section>`;
- window.scrollTo(0,0);
-}
-function router(){
- const hash=location.hash;
- if(hash.startsWith("#project/")) renderProject(hash.split("/")[1]);
- else {
-   document.getElementById("homeView").classList.remove("hidden");
-   document.getElementById("detailView").classList.remove("active");
- }
-}
-renderHome(); router(); window.addEventListener("hashchange",router);
-</script>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const body = document.body;
+      const homePage = document.getElementById("home-page");
+      const casePage = document.getElementById("case-page");
+      const progressBar = document.getElementById("case-progress-bar");
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mobileNav = document.getElementById("mobile-navigation");
+      const year = document.getElementById("year");
+
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+      function closeMenu() {
+        body.classList.remove("menu-open");
+        if (menuToggle) {
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation menu");
+        }
+      }
+
+      function openMenu() {
+        body.classList.add("menu-open");
+        if (menuToggle) {
+          menuToggle.setAttribute("aria-expanded", "true");
+          menuToggle.setAttribute("aria-label", "Close navigation menu");
+        }
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener("click", () => {
+          body.classList.contains("menu-open") ? closeMenu() : openMenu();
+        });
+      }
+
+      if (mobileNav) {
+        mobileNav.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            closeMenu();
+            menuToggle?.focus();
+          }
+        });
+      }
+
+      function showHome(sectionId = "home", shouldUpdateHash = true) {
+        casePage.hidden = true;
+        homePage.hidden = false;
+        progressBar.style.width = "0";
+        closeMenu();
+
+        if (shouldUpdateHash) {
+          const targetHash = sectionId === "home" ? "#home" : `#${sectionId}`;
+          if (window.location.hash !== targetHash) {
+            history.pushState(null, "", targetHash);
+          }
+        }
+
+        requestAnimationFrame(() => {
+          const target = document.getElementById(sectionId) || document.getElementById("home");
+          target?.scrollIntoView({ behavior: "smooth", block: "start" });
+          refreshReveals();
+        });
+      }
+
+      function showCase(caseId = "kyc-3", shouldUpdateHash = true) {
+        if (caseId !== "kyc-3") return;
+
+        homePage.hidden = true;
+        casePage.hidden = false;
+        closeMenu();
+
+        if (shouldUpdateHash && window.location.hash !== "#case-kyc-3") {
+          history.pushState(null, "", "#case-kyc-3");
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(refreshReveals);
+      }
+
+      document.querySelectorAll("[data-home-link]").forEach((button) => {
+        button.addEventListener("click", () => showHome("home"));
+      });
+
+      document.querySelectorAll("[data-section-link]").forEach((button) => {
+        button.addEventListener("click", () => {
+          showHome(button.dataset.sectionLink || "home");
+        });
+      });
+
+      document.querySelectorAll("[data-case-link]").forEach((button) => {
+        button.addEventListener("click", () => {
+          showCase(button.dataset.caseLink);
+        });
+      });
+
+      function routeFromHash() {
+        const hash = window.location.hash || "#home";
+
+        if (hash === "#case-kyc-3") {
+          showCase("kyc-3", false);
+          return;
+        }
+
+        const sectionId = hash.replace("#", "") || "home";
+        const allowedSections = ["home", "work", "experience", "about", "resume", "contact"];
+        showHome(allowedSections.includes(sectionId) ? sectionId : "home", false);
+      }
+
+      window.addEventListener("hashchange", routeFromHash);
+      window.addEventListener("popstate", routeFromHash);
+
+      function setupImageFallbacks() {
+        document.querySelectorAll("figure[data-fallback]").forEach((figure) => {
+          const image = figure.querySelector("img");
+          if (!image) {
+            figure.classList.add("is-missing");
+            return;
+          }
+
+          const markLoaded = () => {
+            figure.classList.remove("is-missing");
+            figure.classList.add("is-loaded");
+          };
+
+          const markMissing = () => {
+            figure.classList.remove("is-loaded");
+            figure.classList.add("is-missing");
+          };
+
+          image.addEventListener("load", markLoaded);
+          image.addEventListener("error", markMissing);
+
+          if (image.complete) {
+            image.naturalWidth > 0 ? markLoaded() : markMissing();
+          }
+        });
+      }
+
+      const revealObserver =
+        "IntersectionObserver" in window
+          ? new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+            )
+          : null;
+
+      function refreshReveals() {
+        document.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => {
+          if (revealObserver) {
+            revealObserver.observe(element);
+          } else {
+            element.classList.add("is-visible");
+          }
+        });
+      }
+
+      function updateCaseProgress() {
+        if (casePage.hidden) {
+          progressBar.style.width = "0";
+          return;
+        }
+
+        const article = document.getElementById("kyc-case-study");
+        if (!article) return;
+
+        const articleTop = article.offsetTop;
+        const maxScrollable = Math.max(article.scrollHeight - window.innerHeight, 1);
+        const scrolled = Math.min(Math.max(window.scrollY - articleTop, 0), maxScrollable);
+        const progress = (scrolled / maxScrollable) * 100;
+
+        progressBar.style.width = `${progress}%`;
+      }
+
+      let progressTicking = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!progressTicking) {
+            window.requestAnimationFrame(() => {
+              updateCaseProgress();
+              progressTicking = false;
+            });
+            progressTicking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      setupImageFallbacks();
+      refreshReveals();
+      routeFromHash();
+      updateCaseProgress();
+    })();
+  </script>
 </body>
 </html>
